@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Letter for Orbit</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #060810;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        font-family: "Rajdhani", "Share Tech Mono", monospace;
+      }
+      .wrap {
+        max-width: 680px;
+        width: 100%;
+        position: relative;
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .logo-sub {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: #00f5d4;
+        font-family: "Share Tech Mono", monospace;
+        text-transform: uppercase;
+      }
+      .logo-title {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        background: linear-gradient(90deg, #00f5d4, #f72585);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .dt {
+        background: #00f5d4;
+        box-shadow: 0 0 6px #00f5d4;
+        animation: pulse 2s infinite;
+      }
+      .dp {
+        background: #f72585;
+        box-shadow: 0 0 6px #f72585;
+        animation: pulse 2s infinite 0.7s;
+      }
+      .dw {
+        background: #fff;
+        animation: pulse 2s infinite 1.4s;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+      .card {
+        background: #0a0d14;
+        border: 1px solid #1e2a3a;
+        border-radius: 16px;
+        padding: 36px 40px;
+        position: relative;
+        overflow: hidden;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #00f5d4,
+          #f72585,
+          transparent
+        );
+      }
+      .corner {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+      }
+      .ctl {
+        top: 10px;
+        left: 10px;
+        border-top: 2px solid #00f5d4;
+        border-left: 2px solid #00f5d4;
+      }
+      .ctr {
+        top: 10px;
+        right: 10px;
+        border-top: 2px solid #f72585;
+        border-right: 2px solid #f72585;
+      }
+      .cbl {
+        bottom: 10px;
+        left: 10px;
+        border-bottom: 2px solid #00f5d4;
+        border-left: 2px solid #00f5d4;
+      }
+      .cbr {
+        bottom: 10px;
+        right: 10px;
+        border-bottom: 2px solid #f72585;
+        border-right: 2px solid #f72585;
+      }
+      .grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image:
+          linear-gradient(rgba(0, 245, 212, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 245, 212, 0.025) 1px, transparent 1px);
+        background-size: 32px 32px;
+        pointer-events: none;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #1a2535;
+      }
+      .meta-left {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .meta-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: #4a6080;
+        text-transform: uppercase;
+        font-family: "Share Tech Mono", monospace;
+      }
+      .meta-val {
+        font-size: 13px;
+        color: #00f5d4;
+        font-family: "Share Tech Mono", monospace;
+      }
+      .meta-val-pink {
+        color: #f72585;
+      }
+      .terminal-prefix {
+        font-family: "Share Tech Mono", monospace;
+        font-size: 11px;
+        color: #4a6080;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+      }
+      .terminal-prefix span {
+        color: #00f5d4;
+      }
+      .letter-display {
+        min-height: 120px;
+        position: relative;
+      }
+      .letter-text {
+        font-size: 15px;
+        line-height: 1.9;
+        color: #c8d6e5;
+        font-family: "Rajdhani", monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .cursor {
+        display: inline-block;
+        width: 2px;
+        height: 18px;
+        background: #00f5d4;
+        margin-left: 2px;
+        animation: blink 0.8s infinite;
+        vertical-align: middle;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      .signature {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #1a2535;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+      .sig-text {
+        font-size: 16px;
+        color: #f72585;
+        font-family: "Share Tech Mono", monospace;
+        letter-spacing: 2px;
+      }
+      .hb-wrap {
+        display: flex;
+        gap: 3px;
+        align-items: flex-end;
+        height: 14px;
+      }
+      .hb {
+        width: 3px;
+        background: #f72585;
+        border-radius: 1px;
+        animation: hbeat 1.2s infinite ease-in-out;
+      }
+      .hb:nth-child(1) {
+        height: 4px;
+        animation-delay: 0s;
+      }
+      .hb:nth-child(2) {
+        height: 10px;
+        animation-delay: 0.1s;
+      }
+      .hb:nth-child(3) {
+        height: 14px;
+        animation-delay: 0.05s;
+      }
+      .hb:nth-child(4) {
+        height: 6px;
+        animation-delay: 0.15s;
+      }
+      .hb:nth-child(5) {
+        height: 10px;
+        animation-delay: 0.08s;
+      }
+      .hb:nth-child(6) {
+        height: 4px;
+        animation-delay: 0.2s;
+      }
+      .hb:nth-child(7) {
+        height: 8px;
+        animation-delay: 0.12s;
+      }
+      @keyframes hbeat {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      .progress-wrap {
+        margin-bottom: 24px;
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+      }
+      .progress-label span {
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: #4a6080;
+        font-family: "Share Tech Mono", monospace;
+        text-transform: uppercase;
+      }
+      .progress-label .pct {
+        color: #00f5d4;
+      }
+      .bar-track {
+        height: 3px;
+        background: #1a2535;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #00f5d4, #f72585);
+        width: 0%;
+        transition: width 0.3s ease;
+        box-shadow: 0 0 8px rgba(0, 245, 212, 0.3);
+      }
+      .bottom-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 24px;
+        padding-top: 14px;
+        border-top: 1px solid #1a2535;
+      }
+      .session {
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: #1e2a3a;
+        font-family: "Share Tech Mono", monospace;
+      }
+      .restart-btn {
+        background: rgba(0, 245, 212, 0.06);
+        border: 1px solid rgba(0, 245, 212, 0.2);
+        border-radius: 6px;
+        padding: 6px 14px;
+        color: #00f5d4;
+        font-family: "Share Tech Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+      .restart-btn:hover {
+        background: rgba(0, 245, 212, 0.12);
+      }
+
+      @media (max-width: 480px) {
+        .card {
+          padding: 24px 20px;
+        }
+        .logo-title {
+          font-size: 17px;
+        }
+        .letter-text {
+          font-size: 14px;
+        }
+        .meta {
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top-bar">
+        <div>
+          <div class="logo-sub">Transmission Protocol // Active</div>
+          <div class="logo-title">CoreOS — Encrypted Letter</div>
+        </div>
+        <div class="dots">
+          <div class="dot dt"></div>
+          <div class="dot dp"></div>
+          <div class="dot dw"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid"></div>
+        <div class="corner ctl"></div>
+        <div class="corner ctr"></div>
+        <div class="corner cbl"></div>
+        <div class="corner cbr"></div>
+
+        <div class="meta">
+          <div class="meta-left">
+            <div class="meta-label">From</div>
+            <div class="meta-val meta-val-pink">Your Core ❤️</div>
+          </div>
+          <div style="text-align: center">
+            <div class="meta-label">Transmission</div>
+            <div class="meta-val">ENCRYPTED // PERSONAL</div>
+          </div>
+          <div style="text-align: right">
+            <div class="meta-label">To</div>
+            <div class="meta-val">My Orbit 🌙</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Transmitting letter</span>
+            <span class="pct" id="pct">0%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="bar"></div>
+          </div>
+        </div>
+
+        <div class="terminal-prefix">
+          <span>$</span> decode --recipient="Orbit" --key="core_love" --stream
+        </div>
+
+        <div class="letter-display">
+          <div class="letter-text" id="letter"></div>
+          <span class="cursor" id="cursor"></span>
+        </div>
+
+        <div class="signature" id="sig">
+          <div class="hb-wrap">
+            <div class="hb"></div>
+            <div class="hb"></div>
+            <div class="hb"></div>
+            <div class="hb"></div>
+            <div class="hb"></div>
+            <div class="hb"></div>
+            <div class="hb"></div>
+          </div>
+          <div class="sig-text">Your Core ❤️</div>
+        </div>
+
+        <div class="bottom-bar">
+          <span class="session">SESSION // CORE-ORBIT // SECURE</span>
+          <button class="restart-btn" id="restart" onclick="restartLetter()">
+            ↺ Read again
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const text = `Dear Orbit,
+
+I don't think you fully understand what you have become to me.
+Sometimes I try to find the right words, and they never seem enough.
+
+You came into my life so quietly, and somehow became part of my every day, my every plan, my every prayer, and my every hope.
+
+Before you, I was used to carrying things on my own.
+Now, in the middle of a long day, I catch myself thinking,
+"I can't wait to tell Orbit."
+In the middle of good news, "I can't wait to tell Orbit."
+In the middle of confusion, "I wish Orbit was here."
+
+Somewhere along the way, you stopped being a part of my life
+and became a part of me.
+
+I admire your heart.
+I admire the way you keep trying.
+I admire the way you love.
+I admire the way you show up, even when you're tired.
+
+You make me feel seen.
+You make me feel cared for.
+You make me feel safe enough to be completely myself.
+And that is a gift I will never take lightly.
+
+There are moments when I look at us and smile
+because I know the world sees ordinary conversations,
+ordinary calls, ordinary days.
+
+But I see something else.
+
+I see the late nights.
+I see the sacrifices.
+I see the effort.
+I see the patience.
+I see the man behind every action.
+
+And I appreciate all of it more than I probably say.
+
+You have taught me that love is not only found in grand gestures.
+Sometimes it is found in consistency.
+In showing up.
+In choosing each other again and again.
+
+Thank you for choosing me.
+Thank you for making room for me in your life.
+Thank you for loving me with a heart that is genuine.
+
+If there is one thing I hope you never doubt, it is this:
+
+You are deeply loved.
+
+Not because of what you do for me.
+Not because of what you give me.
+Not because of what you can provide.
+
+You are loved because you are you.
+
+And if this letter could keep typing forever,
+it still would not be enough to tell you
+how grateful I am that our paths crossed.
+
+You are my Orbit.
+And I am thankful for you every single day.`;
+
+      let i = 0;
+      let timer;
+      const speed = 28;
+
+      function type() {
+        const el = document.getElementById("letter");
+        const bar = document.getElementById("bar");
+        const pct = document.getElementById("pct");
+        const sig = document.getElementById("sig");
+        const restart = document.getElementById("restart");
+        const cursor = document.getElementById("cursor");
+
+        if (i < text.length) {
+          el.textContent += text[i];
+          i++;
+          const progress = Math.round((i / text.length) * 100);
+          bar.style.width = progress + "%";
+          pct.textContent = progress + "%";
+
+          el.scrollIntoView({ behavior: "smooth", block: "end" });
+
+          const char = text[i - 1];
+          let delay = speed;
+          if (char === "." || char === "!" || char === "?") delay = 320;
+          else if (char === ",") delay = 160;
+          else if (char === "\n") delay = 80;
+
+          timer = setTimeout(type, delay);
+        } else {
+          cursor.style.display = "none";
+          sig.style.opacity = "1";
+          restart.style.opacity = "1";
+        }
+      }
+
+      function restartLetter() {
+        clearTimeout(timer);
+        i = 0;
+        document.getElementById("letter").textContent = "";
+        document.getElementById("bar").style.width = "0%";
+        document.getElementById("pct").textContent = "0%";
+        document.getElementById("sig").style.opacity = "0";
+        document.getElementById("restart").style.opacity = "0";
+        document.getElementById("cursor").style.display = "inline-block";
+        setTimeout(type, 600);
+      }
+
+      setTimeout(type, 1000);
+    </script>
+  </body>
+</html>
